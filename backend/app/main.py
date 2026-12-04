@@ -1,9 +1,8 @@
-import sys
+from fastapi import FastAPI
 
+from app import __version__
+from app.api import health
 
-def main() -> None:
-    print(f"Hello from Stash! Running on Python {sys.version.split()[0]}")
+app = FastAPI(title="Stash API", version=__version__)
 
-
-if __name__ == "__main__":
-    main()
+app.include_router(health.router)
